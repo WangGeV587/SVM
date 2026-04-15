@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dk0u8ecuhvsbb"]
+
+[ext_resource type="Script" uid="uid://j2idawfta3be" path="res://Scenes/player.gd" id="1_fkybt"]
+[ext_resource type="Texture2D" uid="uid://by6je783x5kdn" path="res://icon.svg" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://csfoflwhra2gr" path="res://StateMachine/state_machine.gd" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://074buov26rag" path="res://StateMachine/idle.gd" id="3_6t5aa"]
+[ext_resource type="Script" uid="uid://d0pxmunf1yq68" path="res://StateMachine/run.gd" id="4_vgqql"]
+
+[node name="Player" type="Node2D" unique_id=1041333557]
+script = ExtResource("1_fkybt")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1780512359]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_v0iea")
+
+[node name="StateMachine" type="Node" parent="." unique_id=354171550]
+script = ExtResource("2_cvnsp")
+initial_state = "Idle"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1052160792]
+script = ExtResource("3_6t5aa")
+metadata/_custom_type_script = "uid://csfoflwhra2gr"
+
+[node name="Run" type="Node" parent="StateMachine" unique_id=722798197]
+script = ExtResource("4_vgqql")
+metadata/_custom_type_script = "uid://csfoflwhra2gr"

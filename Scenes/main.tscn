@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ivwt6pxioriw"]
+
+[ext_resource type="Script" uid="uid://byj7cma7kplf5" path="res://Scenes/main.gd" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://dk0u8ecuhvsbb" path="res://Scenes/player.tscn" id="1_jjgbg"]
+
+[node name="Main" type="Node" unique_id=582556673]
+script = ExtResource("1_bo1nx")
+
+[node name="Player" parent="." unique_id=1041333557 instance=ExtResource("1_jjgbg")]
+
+[node name="StartPoint" type="Node2D" parent="." unique_id=1044451935]
+position = Vector2(360, 240)
