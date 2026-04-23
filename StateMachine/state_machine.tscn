@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cfg5ua50t7esn"]
+
+[ext_resource type="Script" uid="uid://csfoflwhra2gr" path="res://StateMachine/state_machine.gd" id="1_71vpo"]
+
+[node name="StateMachine" type="Node" unique_id=865087697]
+script = ExtResource("1_71vpo")
+initial_state = "Idle"

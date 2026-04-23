@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="SquidVsSalmon"
+run/main_scene="uid://ivwt6pxioriw"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 
@@ -18,6 +19,7 @@ config/icon="res://icon.svg"
 
 window/size/viewport_width=720
 window/size/viewport_height=480
+window/stretch/mode="viewport"
 
 [input]
 

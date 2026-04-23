@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dawlofdk342y3"]
+
+[ext_resource type="Script" uid="uid://d0pxmunf1yq68" path="res://StateMachine/PlayerStates/run.gd" id="1_ujxin"]
+
+[node name="Run" type="Node" unique_id=175629380]
+script = ExtResource("1_ujxin")
+metadata/_custom_type_script = "uid://csfoflwhra2gr"
