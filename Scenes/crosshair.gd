@@ -8,6 +8,8 @@ extends Sprite2D
 @export var distance: float = 100.0 # 准星固定距离
 @export var show_debug: bool = false # 是否显示debug信息
 
+var shooter_component: Node2D
+
 
 func _ready() -> void:
 	# 加载准星纹理
@@ -19,21 +21,29 @@ func _ready() -> void:
 	
 	centered = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	
+	shooter_component = get_node("../Player/ShooterComponent")
 
 
 # 每帧更新准星结点的位置
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	#global_position = get_global_mouse_position() # 将准星更新到鼠标位置（已弃用）
 	
 	if player == null:
-		# 尝试自动寻找玩家结点
-		player = get_tree().get_first_node_in_group("Player")
-		if player == null:
-			print("未检测到玩家节点")
-			return
+		return
 	
 	# 更新准星位置
 	update_crosshair_position()
+	
+	# 准星位置传递给射击模块
+	if shooter_component:
+		shooter_component.update_aim_target(global_position)
+		var player_pos: Vector2 = player.global_position
+		var mouse_pos: Vector2 = get_global_mouse_position()
+		var direction: Vector2 = (mouse_pos - player_pos).normalized()
+		shooter_component.rotation = direction.angle()
+	else:
+		print("射击模块检测准星失败！")
 	
 	# 调试信息绘制
 	if show_debug:

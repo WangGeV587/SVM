@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://tdl8y8wpwemc"]
+
+[ext_resource type="Script" uid="uid://nm4xcxveie7m" path="res://weapon/bullet.gd" id="1_d6cvk"]
+[ext_resource type="Texture2D" uid="uid://by6je783x5kdn" path="res://icon.svg" id="2_ge33b"]
+
+[node name="Bullet" type="Sprite2D" unique_id=1524307292]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_ge33b")
+script = ExtResource("1_d6cvk")
+speed = 750.0

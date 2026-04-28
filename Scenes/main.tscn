@@ -15,4 +15,5 @@ position = Vector2(360, 240)
 [node name="Crosshair" type="Sprite2D" parent="." unique_id=1015649688 node_paths=PackedStringArray("player")]
 script = ExtResource("3_8gbba")
 player = NodePath("../Player")
+distance = 250.0
 show_debug = true

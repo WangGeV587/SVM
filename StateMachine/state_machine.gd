@@ -13,22 +13,6 @@ var current_state: State = null
 var states: Dictionary = {}
 
 
-#func _ready():
-	#print("状态机初始化开始")
-	## collect all states
-	#for child in get_children():
-		#if child is State:
-			#states[child.name] = child
-			#child.state_machine = self
-	#
-	## switch to inital state
-	#if initial_state != "" and states.has(initial_state):
-		#change_state(initial_state)
-	#elif states.size() > 0:
-		#change_state(states.keys()[0])
-	#print("状态机初始化结束")
-
-
 func _process(delta: float):
 	if current_state:
 		current_state.update(delta)
@@ -61,6 +45,23 @@ func change_state(new_state_name: String, data = null) -> bool:
 	
 	state_changed.emit(new_state_name)
 	return true
+
+
+# 工具函数：初始化
+func initialize():
+	print("状态机初始化开始……")
+	# 获取所有子结点的状态，保存到字典中，键=子结点名称：值=子结点
+	for child in get_children():
+		if child is State:
+			states[child.name] = child
+			child.state_machine = self
+	
+	# 切换到初始状态
+	if initial_state != "" and states.has(initial_state):
+		change_state(initial_state)
+	elif states.size() > 0:
+		change_state(states.keys()[0])
+	print("状态机初始化结束")
 
 
 # 工具函数：获取当前状态
@@ -96,20 +97,3 @@ class State extends Node:
 		if state_machine:
 			return state_machine.change_state(state_name, data)
 		return false
-
-
-# Player结点先将状态结点添加到状态机结点下，再释放信号，状态机接收到信号后才可以开始初始化
-func _on_player_add_child_finished() -> void:
-	print("状态机初始化开始……")
-	# collect all states
-	for child in get_children():
-		if child is State:
-			states[child.name] = child
-			child.state_machine = self
-	
-	# switch to inital state
-	if initial_state != "" and states.has(initial_state):
-		change_state(initial_state)
-	elif states.size() > 0:
-		change_state(states.keys()[0])
-	print("状态机初始化结束")

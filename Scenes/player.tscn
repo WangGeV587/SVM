@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cxumibut864ob" path="res://Scenes/player.gd" id="1_6t5aa"]
 [ext_resource type="Texture2D" uid="uid://by6je783x5kdn" path="res://icon.svg" id="1_v0iea"]
 [ext_resource type="PackedScene" uid="uid://cfg5ua50t7esn" path="res://StateMachine/state_machine.tscn" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://ds3p5ertssgb4" path="res://Scenes/shooter_component.gd" id="4_vgqql"]
+[ext_resource type="PackedScene" uid="uid://tdl8y8wpwemc" path="res://Weapon/bullet.tscn" id="5_fkybt"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1269858024]
 script = ExtResource("1_6t5aa")
@@ -14,6 +16,8 @@ texture = ExtResource("1_v0iea")
 
 [node name="StateMachine" parent="." unique_id=865087697 instance=ExtResource("2_cvnsp")]
 
-[node name="Weapon" type="Node" parent="." unique_id=1070617374]
-
-[connection signal="add_child_finished" from="." to="StateMachine" method="_on_player_add_child_finished"]
+[node name="ShooterComponent" type="Sprite2D" parent="." unique_id=1429411874]
+scale = Vector2(0.45, 0.1)
+texture = ExtResource("1_v0iea")
+script = ExtResource("4_vgqql")
+bullet_scene = ExtResource("5_fkybt")

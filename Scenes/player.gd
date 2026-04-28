@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
-signal add_child_finished
-
 @onready var state_machine = $StateMachine
+@onready var shooter_component = $ShooterComponent
+
 @export var state_path: Dictionary = {
 	"Run": "res://StateMachine/PlayerStates/run.tscn",
 } # 键=状态名称（实例化后的结点名称）：值=状态场景的文件路径
@@ -28,5 +28,12 @@ func _ready() -> void:
 	else:
 		print("状态机结点获取失败！")
 	
+	if not shooter_component:
+		print("射击模块缺失！")
+	
 	print("玩家初始化结束")
-	add_child_finished.emit()
+	state_machine.initialize()
+
+
+func _physics_process(delta: float) -> void:
+	shooter_component.update_player_position(global_position)
